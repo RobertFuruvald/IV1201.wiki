@@ -5,45 +5,6 @@
 - **Authentication Context**: Implemented to manage authentication-related state and logic in a centralized manner. This approach provides benefits such as centralized state management, global accessibility, encapsulation of authentication logic, ease of testing, and consistency in authentication-related tasks across the application.
 - **Styling**: CSS3 is a standard for styling web pages, and using a preprocessor like SASS can enhance developer productivity by providing features like variables, nesting, and mixins.
 
-## Backend Architecture and Layers
-
-### Architecture Overview
-The backend of our application follows the Model-View-Controller (MVC) architectural pattern, which provides a structured way to organize the application's components and separate concerns.
-
-### Layers in Backend
-
-#### 1. Presentation Layer (RestController)
-The presentation layer consists of RestControllers, which are responsible for handling incoming HTTP requests, processing them, and returning appropriate responses. RestControllers serve as the entry points for client interactions and delegate business logic to service components.
-
-#### 2. Service Layer
-The service layer encapsulates business logic and orchestrates interactions between different components of the application. Services perform operations such as data validation, transformation, and business rule enforcement. They communicate with repositories to retrieve or persist data and ensure that business requirements are met.
-
-#### 3. Persistence Layer (Repository)
-The persistence layer is responsible for interacting with the database or external data sources. Repositories handle CRUD (Create, Read, Update, Delete) operations on entities and provide an abstraction layer that decouples the application from the underlying data storage mechanism. Repositories are typically implemented using Spring Data JPA or similar frameworks.
-
-#### 4. Security Layer
-The security layer ensures that the application's resources are protected and only accessible to authorized users. It includes components such as Spring Security configurations, authentication providers, and authorization mechanisms. Security interceptors intercept incoming requests and enforce access control policies based on user roles and permissions.
-
-#### 5. Data Transfer Objects (DTO)
-Data Transfer Objects (DTOs) are used to transfer data between different layers of the application. They encapsulate data transferred over the network and provide a way to abstract domain entities from external clients. DTOs help to maintain separation of concerns and reduce coupling between layers.
-
-#### 6. Entity Layer
-The entity layer represents the domain model of the application and consists of entity classes that map to database tables. Entities represent the core data entities and business objects in the application. They define the structure and behavior of the data managed by the application and are typically annotated with JPA annotations for persistence mapping.
-
-### Communication between Layers
-In our MVC architecture, communication between layers follows a structured flow:
-- Incoming HTTP requests are routed to RestControllers in the presentation layer.
-- RestControllers delegate request processing to service components in the service layer.
-- Services interact with repositories in the persistence layer to perform CRUD operations on entities.
-- Data is transferred between layers using DTOs, ensuring separation of concerns and abstraction of domain entities from external clients.
-
-### Scalability and Maintainability Considerations
-Our MVC architecture promotes scalability and maintainability by:
-- Separating concerns into distinct layers, allowing for modular development and easier maintenance.
-- Encapsulating business logic in services, facilitating code reuse and improving testability.
-- Abstracting data access through repositories, enabling flexibility in data storage implementations and database schema changes.
-- Enforcing security policies through the security layer, protecting sensitive resources and ensuring compliance with security requirements.
-
 ## Frontend Architecture and Layers
 
 ### Architecture Overview
@@ -84,6 +45,45 @@ Our frontend architecture promotes scalability and maintainability by:
 - **PostgreSQL**: A powerful open-source relational database management system known for its reliability, scalability, and extensive feature set.
 - **Hibernate**: A popular ORM tool for Java, Hibernate simplifies database interactions by abstracting away the details of SQL queries and allowing developers to work with objects directly.
 - **CORS**: CORS is configured to only allow origin from the front-end app hosted at a different domain. The allowed methods implemented at the moment are GET and POST, this may change during development by using other methods. The headers that are allowed right now are only Content-type and Authorization.
+
+## Backend Architecture and Layers
+
+### Architecture Overview
+The backend of our application follows the Model-View-Controller (MVC) architectural pattern, which provides a structured way to organize the application's components and separate concerns.
+
+### Layers in Backend
+
+#### 1. Presentation Layer (RestController)
+The presentation layer consists of RestControllers, which are responsible for handling incoming HTTP requests, processing them, and returning appropriate responses. RestControllers serve as the entry points for client interactions and delegate business logic to service components.
+
+#### 2. Service Layer
+The service layer encapsulates business logic and orchestrates interactions between different components of the application. Services perform operations such as data validation, transformation, and business rule enforcement. They communicate with repositories to retrieve or persist data and ensure that business requirements are met.
+
+#### 3. Persistence Layer (Repository)
+The persistence layer is responsible for interacting with the database or external data sources. Repositories handle CRUD (Create, Read, Update, Delete) operations on entities and provide an abstraction layer that decouples the application from the underlying data storage mechanism. Repositories are typically implemented using Spring Data JPA or similar frameworks.
+
+#### 4. Security Layer
+The security layer ensures that the application's resources are protected and only accessible to authorized users. It includes components such as Spring Security configurations, authentication providers, and authorization mechanisms. Security interceptors intercept incoming requests and enforce access control policies based on user roles and permissions.
+
+#### 5. Data Transfer Objects (DTO)
+Data Transfer Objects (DTOs) are used to transfer data between different layers of the application. They encapsulate data transferred over the network and provide a way to abstract domain entities from external clients. DTOs help to maintain separation of concerns and reduce coupling between layers.
+
+#### 6. Entity Layer
+The entity layer represents the domain model of the application and consists of entity classes that map to database tables. Entities represent the core data entities and business objects in the application. They define the structure and behavior of the data managed by the application and are typically annotated with JPA annotations for persistence mapping.
+
+### Communication between Layers
+In our MVC architecture, communication between layers follows a structured flow:
+- Incoming HTTP requests are routed to RestControllers in the presentation layer.
+- RestControllers delegate request processing to service components in the service layer.
+- Services interact with repositories in the persistence layer to perform CRUD operations on entities.
+- Data is transferred between layers using DTOs, ensuring separation of concerns and abstraction of domain entities from external clients.
+
+### Scalability and Maintainability Considerations
+Our MVC architecture promotes scalability and maintainability by:
+- Separating concerns into distinct layers, allowing for modular development and easier maintenance.
+- Encapsulating business logic in services, facilitating code reuse and improving testability.
+- Abstracting data access through repositories, enabling flexibility in data storage implementations and database schema changes.
+- Enforcing security policies through the security layer, protecting sensitive resources and ensuring compliance with security requirements.
 
 ## DevOps
 - **Git with GitHub**: Git is the industry-standard version control system, and GitHub provides a robust platform for hosting repositories and collaborating with other developers.
