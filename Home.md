@@ -88,3 +88,6 @@ Our MVC architecture promotes scalability and maintainability by:
 ## DevOps
 - **Git with GitHub**: Git is the industry-standard version control system, and GitHub provides a robust platform for hosting repositories and collaborating with other developers.
 - **GitHub Actions**: Automates the CI/CD pipeline, allowing you to build, test, and deploy your application automatically whenever changes
+
+## Data Migration
+-Our plan is to provide the oportunity to create a user, when doing so we will check in the database if this person exist and update that table with the missing information. And for recruiters we will add the possibility to add an email. For the existing passwords in the database we will update these with a script to encrypt these. 
