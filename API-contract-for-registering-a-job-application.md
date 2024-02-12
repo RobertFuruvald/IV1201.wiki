@@ -19,18 +19,34 @@ The request body should include competence profile information and availability 
 
 ```json
 {
-  "competencProfileInformationDTO": {
-    "competenceDTO": {
-      "competenceId": 1,
-      "name": "Cooking"
+  "competenceProfileInformationDTOs": [
+    {
+      "competenceDTO": {
+        "competenceId": 1,
+        "name": "Cooking"
+      },
+      "yearsOfExperience": 5.0
     },
-    "yearsOfExperience": 5.0
-  },
-  "availabilityPeriodDTO": {
-    "fromDate": "2024-05-01",
-    "toDate": "2024-08-31"
-  }
+    {
+      "competenceDTO": {
+        "competenceId": 2,
+        "name": "Baking"
+      },
+      "yearsOfExperience": 3.5
+    }
+  ],
+  "availabilityPeriodDTOs": [
+    {
+      "fromDate": "2024-05-01",
+      "toDate": "2024-08-31"
+    },
+    {
+      "fromDate": "2024-09-01",
+      "toDate": "2024-12-31"
+    }
+  ]
 }
+
 ```
 
 ## Successful responses: 
