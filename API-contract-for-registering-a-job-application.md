@@ -1,4 +1,3 @@
-# API Contract for Registering an Application
 
 ## Endpoint Overview
 
