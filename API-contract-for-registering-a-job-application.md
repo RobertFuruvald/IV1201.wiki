@@ -23,14 +23,14 @@ The request body should include competence profile information and availability 
     {
       "competenceDTO": {
         "competenceId": 1,
-        "name": "Cooking"
+        "name": "ticket sales"
       },
       "yearsOfExperience": 5.0
     },
     {
       "competenceDTO": {
-        "competenceId": 2,
-        "name": "Baking"
+        "competenceId": 3,
+        "name": "roller coaster operation"
       },
       "yearsOfExperience": 3.5
     }
@@ -46,6 +46,7 @@ The request body should include competence profile information and availability 
     }
   ]
 }
+
 
 ```
 
